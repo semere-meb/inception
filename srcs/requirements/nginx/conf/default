@@ -1,0 +1,13 @@
+server {
+	listen 443 ssl;
+	server_name semebrah.42.fr;
+
+	ssl_protocols TLSv1.2 TLSv1.3;
+	ssl_certificate /etc/nginx/cert.pem;
+	ssl_certificate_key /etc/nginx/key.pem;
+
+	location / {
+		root /var/www/html;
+		index index.nginx-debian.html;
+	}
+}
