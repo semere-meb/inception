@@ -6,6 +6,10 @@ RUN apt-get update && \
 
 RUN mkdir -p /run/mysqld && chown mysql:mysql /run/mysqld
 
+COPY ./conf/99-server.cnf /etc/mysql/mariadb.conf.d/99-server.cnf
+
+USER mysql
+
 EXPOSE 3306
 
 CMD ["mysqld"]
