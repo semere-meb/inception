@@ -11,28 +11,32 @@ services:
     ports:
       - "443:443"
     restart: always
+    networks:
+      - inception
+    volumes:
+      - wordpress:/var/www/html
 
   mariadb:
     build: ./requirements/mariadb
     image: mariadb
     container_name: mariadb
     env_file: .env
-    ports:
-      - "3306:3306"
     restart: always
     volumes:
       - mariadb:/var/lib/mysql
+    networks:
+      - inception
 
   wordpress:
     build: ./requirements/wordpress
     image: wordpress
     container_name: wordpress
     env_file: .env
-    ports:
-      - "9000:9000"
     restart: always
     volumes:
       - wordpress:/var/www/html
+    networks:
+      - inception
 
 volumes:
   mariadb:
