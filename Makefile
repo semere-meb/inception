@@ -16,5 +16,7 @@ stop:
 clean:
 	$(COMPOSE) down --rmi all --volumes
 
+re: clean run
+
 
 .PHONY: all run stop clean

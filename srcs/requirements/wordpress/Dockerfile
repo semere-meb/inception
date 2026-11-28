@@ -1,0 +1,21 @@
+FROM debian:bookworm-slim
+
+RUN apt-get update && \
+  apt-get install -y --no-install-recommends php-fpm php-mysql php-curl php-gd php-mbstring php-xml php-zip php-intl php-bcmath curl ca-certificates && \
+  rm -rf /var/lib/apt/lists/*
+
+RUN curl -O https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar && \
+  chmod +x wp-cli.phar && \
+  mv wp-cli.phar /usr/local/bin/wp
+
+RUN mkdir -p /var/www/html /run/php && \
+  chown -R www-data:www-data /var/www/ /run/php
+
+COPY --chmod=755 ./tools/42-wp-setup.sh /usr/local/bin/
+
+WORKDIR /var/www/html
+
+USER www-data
+
+ENTRYPOINT ["42-wp-setup.sh"]
+CMD ["sleep", "infinity"]
