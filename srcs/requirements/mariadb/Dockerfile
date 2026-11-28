@@ -7,9 +7,11 @@ RUN apt-get update && \
 RUN mkdir -p /run/mysqld && chown mysql:mysql /run/mysqld
 
 COPY ./conf/99-server.cnf /etc/mysql/mariadb.conf.d/99-server.cnf
+COPY --chmod=755 ./tools/db-init.sh /usr/local/bin/
 
 USER mysql
 
 EXPOSE 3306
 
-CMD ["mysqld"]
+ENTRYPOINT ["db-init.sh"]
+CMD ["mariadbd"]
