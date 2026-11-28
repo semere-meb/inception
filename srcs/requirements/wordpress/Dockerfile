@@ -12,6 +12,7 @@ RUN mkdir -p /var/www/html /run/php && \
   chown -R www-data:www-data /var/www/ /run/php
 
 COPY --chmod=755 ./tools/42-wp-setup.sh /usr/local/bin/
+COPY ./conf/www.conf /etc/php/8.2/fpm/pool.d/
 
 WORKDIR /var/www/html
 
