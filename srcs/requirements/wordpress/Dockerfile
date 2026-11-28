@@ -17,5 +17,7 @@ WORKDIR /var/www/html
 
 USER www-data
 
+EXPOSE 9000
+
 ENTRYPOINT ["42-wp-setup.sh"]
-CMD ["sleep", "infinity"]
+CMD ["php-fpm8.2", "-F"]
