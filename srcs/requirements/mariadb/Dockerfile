@@ -6,12 +6,12 @@ RUN apt-get update && \
 
 RUN mkdir -p /run/mysqld && chown mysql:mysql /run/mysqld
 
-COPY ./conf/99-server.cnf /etc/mysql/mariadb.conf.d/99-server.cnf
-COPY --chmod=755 ./tools/db-init.sh /usr/local/bin/
+COPY ./conf/99-server.cnf /etc/mysql/mariadb.conf.d/
+COPY --chmod=755 ./tools/42-db-setup.sh /usr/local/bin/
 
 USER mysql
 
 EXPOSE 3306
 
-ENTRYPOINT ["db-init.sh"]
+ENTRYPOINT ["42-db-setup.sh"]
 CMD ["mariadbd"]

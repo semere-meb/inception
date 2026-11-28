@@ -2,17 +2,6 @@
 
 set -e
 
-DOMAIN_NAME=semebrah.42.fr
-DB_NAME=wordpressdb
-DB_ADMIN=semebrah
-DB_ADMIN_PASSWORD=pass
-SITE_TITLE=inception
-SITE_URL=semebrah.42.fr
-DB_USER=admin
-DB_USER_PASSWORD=pass
-DB_ADMIN_EMAIL=admin@42.fr
-DB_HOST=mariadb
-
 : "${DB_NAME:?DB_NAME is not set}"
 
 : "${DB_ADMIN:?DB_ADMIN is not set}"

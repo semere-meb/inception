@@ -5,10 +5,9 @@ RUN apt-get update && \
   rm -rf /var/lib/apt/lists/*
 
 COPY conf/default /etc/nginx/sites-available/default
-COPY tools/setup.sh /usr/local/bin/setup.sh
-RUN chmod +x /usr/local/bin/setup.sh
+COPY --chmod=755 tools/42-nginx-setup.sh /usr/local/bin/
 
 EXPOSE 443
 
-ENTRYPOINT ["setup.sh"]
+ENTRYPOINT ["42-nginx-setup.sh"]
 CMD ["nginx", "-g", "daemon off;"]
