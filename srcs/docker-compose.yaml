@@ -31,6 +31,8 @@ services:
     ports:
       - "9000:9000"
     restart: always
+    volumes:
+      - wordpress:/var/www/html
 
 volumes:
   mariadb:
@@ -40,6 +42,13 @@ volumes:
       type: none
       o: bind
       device: ${DATA_DIR:?DATA_DIR is not set}/mariadb
+  wordpress:
+    name: wordpress
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${DATA_DIR:?DATA_DIR is not set}/wordpress
 
 networks:
   inception:

@@ -15,15 +15,15 @@ set -e
 : "${SITE_URL:?SITE_URL is not set}"
 
 if [ ! -f /var/www/html/wp-config.php ]; then
-  wp core download
+  wp core download --allow-root 
 
-  wp config create \
+  wp config create --allow-root \
     --dbhost="$DB_HOST:3306" \
     --dbname="$DB_NAME" \
     --dbuser="$DB_USER" \
     --dbpass="$DB_USER_PASSWORD"
 
-  wp core install \
+  wp core install --allow-root \
     --url="$SITE_URL" \
     --title="$SITE_TITLE" \
     --admin_user="$DB_ADMIN" \

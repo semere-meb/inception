@@ -15,8 +15,6 @@ COPY --chmod=755 ./tools/42-wp-setup.sh /usr/local/bin/
 
 WORKDIR /var/www/html
 
-USER www-data
-
 EXPOSE 9000
 
 ENTRYPOINT ["42-wp-setup.sh"]

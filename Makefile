@@ -8,6 +8,7 @@ all: run
 run:
 	mkdir -p $(DATA_DIR)
 	mkdir -p $(DATA_DIR)/mariadb
+	mkdir -p $(DATA_DIR)/wordpress
 	$(COMPOSE) up -d --build
 
 stop:
