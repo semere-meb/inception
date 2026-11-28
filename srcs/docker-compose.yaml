@@ -1,5 +1,7 @@
-services:
+name: inception
 
+
+services:
   nginx:
     build: ./requirements/nginx
     image: nginx
@@ -14,15 +16,21 @@ services:
     build: ./requirements/mariadb
     image: mariadb
     container_name: mariadb
-    # environment:
-      # DB_USER: ${DB_USER}
-      # DB_USER_PASSWORD: ${DB_USER_PASSWORD}
     env_file: .env
     ports:
       - "3306:3306"
     restart: always
     volumes:
       - mariadb:/var/lib/mysql
+
+  wordpress:
+    build: ./requirements/wordpress
+    image: wordpress
+    container_name: wordpress
+    env_file: .env
+    ports:
+      - "9000:9000"
+    restart: always
 
 volumes:
   mariadb:
@@ -32,3 +40,7 @@ volumes:
       type: none
       o: bind
       device: ${DATA_DIR:?DATA_DIR is not set}/mariadb
+
+networks:
+  inception:
+    name: inception
