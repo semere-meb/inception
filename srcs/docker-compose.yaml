@@ -15,6 +15,8 @@ services:
       - inception
     volumes:
       - wordpress:/var/www/html
+    depends_on:
+      - wordpress
 
   mariadb:
     build: ./requirements/mariadb
@@ -37,6 +39,8 @@ services:
       - wordpress:/var/www/html
     networks:
       - inception
+    depends_on:
+      - mariadb
 
 volumes:
   mariadb:
