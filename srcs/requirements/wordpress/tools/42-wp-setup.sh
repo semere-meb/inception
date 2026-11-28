@@ -31,4 +31,6 @@ if [ ! -f /var/www/html/wp-config.php ]; then
     --admin_email="$DB_ADMIN_EMAIL"
 fi
 
+chown -R www-data:www-data /var/www/html
+
 exec "$@"
