@@ -17,6 +17,7 @@ until mariadb-admin ping --silent; do
 done
 
 mariadb -u mysql <<EOF
+ALTER USER 'root'@'localhost' IDENTIFIED VIA unix_socket OR mysql_native_password USING PASSWORD('$DB_ROOT_PASS');
 CREATE DATABASE IF NOT EXISTS \`$WP_DB_NAME\`;
 CREATE USER IF NOT EXISTS '$WP_DB_USER'@'%' IDENTIFIED BY '$WP_DB_USER_PASS';
 GRANT ALL PRIVILEGES ON \`$WP_DB_NAME\`.* TO '$WP_DB_USER'@'%';
