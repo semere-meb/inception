@@ -9,8 +9,12 @@ done
 [ -d /var/lib/mysql/mysql ] || mariadb-install-db
 
 mariadbd --skip-networking &
+PID=$!
 
-until mariadb-admin ping --silent; do sleep 1; done
+until mariadb-admin ping --silent; do
+  kill -0 "$PID" 2>/dev/null || { echo "mariadbd failed to start" >&2; exit 1; }
+  sleep 1
+done
 
 mariadb -u mysql <<EOF
 CREATE DATABASE IF NOT EXISTS \`$WP_DB_NAME\`;
@@ -19,5 +23,6 @@ GRANT ALL PRIVILEGES ON \`$WP_DB_NAME\`.* TO '$WP_DB_USER'@'%';
 EOF
 
 mariadb-admin -u mysql shutdown
+wait "$PID"
 
 exec "$@"
