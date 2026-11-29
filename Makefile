@@ -20,4 +20,4 @@ clean:
 re: clean run
 
 
-.PHONY: all run stop clean
+.PHONY: all run stop clean re
