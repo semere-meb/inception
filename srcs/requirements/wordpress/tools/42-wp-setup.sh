@@ -9,6 +9,10 @@ set -e
 : "${WP_ADMIN_PASSWORD:?WP_ADMIN_PASSWORD is not set}"
 : "${WP_ADMIN_EMAIL:?WP_ADMIN_EMAIL is not set}"
 
+: "${WP_USER:?WP_USER is not set}"
+: "${WP_USER_PASSWORD:?WP_USER_PASSWORD is not set}"
+: "${WP_USER_EMAIL:?WP_USER_EMAIL is not set}"
+
 : "${WP_DB_USER:?WP_DB_USER is not set}"
 : "${WP_DB_USER_PASSWORD:?WP_DB_USER_PASSWORD is not set}"
 
@@ -38,6 +42,10 @@ if [ ! -f /var/www/html/wp-config.php ]; then
     --admin_password="$WP_ADMIN_PASSWORD" \
     --admin_email="$WP_ADMIN_EMAIL" \
     --skip-email
+
+  wp user create --allow-root \
+  "$WP_USER" "$WP_USER_EMAIL" \
+  --user_pass="$WP_USER_PASSWORD"
 fi
 
 chown -R www-data:www-data /var/www/html
