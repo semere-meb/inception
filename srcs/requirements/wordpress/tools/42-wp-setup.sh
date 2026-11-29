@@ -9,14 +9,11 @@ set -e
 : "${WP_ADMIN_PASSWORD:?WP_ADMIN_PASSWORD is not set}"
 : "${WP_ADMIN_EMAIL:?WP_ADMIN_EMAIL is not set}"
 
-: "${WP_USER:?WP_USER is not set}"
-: "${WP_USER_PASSWORD:?WP_USER_PASSWORD is not set}"
-
 : "${SITE_TITLE:?SITE_TITLE is not set}"
 : "${SITE_URL:?SITE_URL is not set}"
 
-until php -r 'mysqli_report(MYSQLI_REPORT_OFF); exit(@mysqli_connect(getenv("DB_HOST"), getenv("WP_USER"),
-  getenv("WP_USER_PASSWORD"), getenv("WP_DB_NAME")) ? 0 : 1);'; do
+until php -r 'mysqli_report(MYSQLI_REPORT_OFF); exit(@mysqli_connect(getenv("DB_HOST"), getenv("WP_ADMIN"),
+  getenv("WP_ADMIN_PASSWORD"), getenv("WP_DB_NAME")) ? 0 : 1);'; do
   i=$((i+1)); [ "$i" -ge 30 ] && { echo "mariadb not reachable"; exit 1; }
   echo "waiting for mariadb... ($i)"
   sleep 1
@@ -28,8 +25,8 @@ if [ ! -f /var/www/html/wp-config.php ]; then
   wp config create --allow-root \
     --dbhost="$DB_HOST:3306" \
     --dbname="$WP_DB_NAME" \
-    --dbuser="$WP_USER" \
-    --dbpass="$WP_USER_PASSWORD"
+    --dbuser="$WP_ADMIN" \
+    --dbpass="$WP_ADMIN_PASSWORD"
 
   wp core install --allow-root \
     --url="$SITE_URL" \
