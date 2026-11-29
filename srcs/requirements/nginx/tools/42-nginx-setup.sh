@@ -21,4 +21,6 @@ if [ ! -f "$CERT" ] || [ ! -f "$KEY" ]; then
 	echo "SETUP: Generated a certificate successfully"
 fi
 
+sed -i "s/__DOMAIN_NAME__/$DOMAIN_NAME/g" /etc/nginx/sites-available/default
+
 exec "$@"

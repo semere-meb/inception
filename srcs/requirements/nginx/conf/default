@@ -1,6 +1,6 @@
 server {
 	listen 443 ssl;
-	server_name semebrah.42.fr;
+	server_name __DOMAIN_NAME__;
 
 	ssl_protocols TLSv1.2 TLSv1.3;
 	ssl_certificate /etc/nginx/ssl/cert.pem;
