@@ -2,7 +2,9 @@
 
 set -e
 
-: "${DOMAIN_NAME:?DOMAIN_NAME is not set}"
+for var in DOMAIN_NAME; do
+  eval ': "${'"$var"':?'"$var"' is not set}"'
+done
 
 SSL_DIR=/etc/nginx/ssl
 CERT="$SSL_DIR/cert.pem"
