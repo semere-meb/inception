@@ -22,17 +22,19 @@ if [ ! -f /var/www/html/wp-config.php ]; then
     --dbuser="$WP_DB_USER" \
     --dbpass="$WP_DB_USER_PASS"
 
-  wp core install --allow-root \
-    --url="$SITE_URL" \
-    --title="$SITE_TITLE" \
-    --admin_user="$WP_ADMIN" \
-    --admin_password="$WP_ADMIN_PASS" \
-    --admin_email="$WP_ADMIN_EMAIL" \
-    --skip-email
+  wp core is-installed --allow-root 2>/dev/null || {
+    wp core install --allow-root \
+      --url="$SITE_URL" \
+      --title="$SITE_TITLE" \
+      --admin_user="$WP_ADMIN" \
+      --admin_password="$WP_ADMIN_PASS" \
+      --admin_email="$WP_ADMIN_EMAIL" \
+      --skip-email
 
-  wp user create --allow-root \
-  "$WP_USER" "$WP_USER_EMAIL" \
-  --user_pass="$WP_USER_PASS"
+    wp user create --allow-root \
+    "$WP_USER" "$WP_USER_EMAIL" \
+    --user_pass="$WP_USER_PASS"
+  }
 fi
 
 chown -R www-data:www-data /var/www/html
