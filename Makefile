@@ -1,4 +1,4 @@
-COMPOSE := docker compose -f srcs/docker-compose.yaml
+COMPOSE := docker compose -f srcs/docker-compose.yml
 
 DATA_DIR := /home/$(USER)/data
 export DATA_DIR
